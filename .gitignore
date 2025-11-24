@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+*.log
+.DS_Store
+uploads/
+.env
+.vscode/
+.idea/
+*.swp
+*.swo

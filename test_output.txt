@@ -1,0 +1,18 @@
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:84: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:84: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:84: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:84: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:84: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+Testing guess_date_column logic...
+Detected date column: created_dt
+FAILURE: Identified 'created_dt' instead of 'created_date'
+
+Testing /api/upload endpoint...
+Upload successful
+API returned date column: None
+FAILURE: API returned 'None'

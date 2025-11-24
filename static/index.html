@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoAnalyst</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="uploadScreen" class="upload-screen">
+        <div class="upload-container">
+            <div class="header-section">
+                <h1 class="app-title">AutoAnalyst</h1>
+                <p class="app-subtitle">Upload CSV. Get Python-grade statistics locally.</p>
+            </div>
+
+            <div class="file-upload-box" id="dropZone">
+                <div class="upload-icon">CSV</div>
+                <h3 class="upload-title">Upload Data File</h3>
+                <p class="upload-description">
+                    Drag & drop or click to upload.<br>
+                    Supported formats: CSV, Excel (XLSX, XLS)
+                </p>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+                <div class="file-formats">
+                    <span class="format-badge">CSV</span>
+                    <span class="format-badge">XLSX</span>
+                    <span class="format-badge">XLS</span>
+                </div>
+            </div>
+
+            <div id="uploadProgress" class="upload-progress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Uploading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (shown after upload) -->
+    <div id="dashboardScreen" class="dashboard-screen" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">
+                    <span class="activity-icon">*</span> AutoAnalyst
+                </h1>
+                <p class="file-name" id="fileName">No file loaded</p>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Date Configuration -->
+                <div class="control-group">
+                    <label class="control-label">
+                        <span class="label-icon">TS</span> Time Series
+                    </label>
+                    <select id="dateColumnSelect" class="control-select"></select>
+                    <div id="timeRangeContainer" class="time-range-container" style="display: none;">
+                        <div class="range-labels">
+                            <span id="startLabel" class="range-label"></span>
+                            <span id="endLabel" class="range-label"></span>
+                        </div>
+                        <div id="timeSlider" class="range-slider"></div>
+                    </div>
+                </div>
+
+                <!-- Chart Metric Selector -->
+                <div class="control-group">
+                    <label class="control-label">
+                        <span class="label-icon">#</span> Chart & Analysis
+                    </label>
+                    <p class="control-hint">Metrics for timeline & detailed stats.</p>
+                    <div id="chartCheckboxes" class="checkbox-list"></div>
+                </div>
+
+                <!-- KPI Selector -->
+                <div class="control-group">
+                    <label class="control-label">
+                        <span class="label-icon">*</span> KPI Cards
+                    </label>
+                    <p class="control-hint">Headline metrics shown above the chart.</p>
+                    <div id="kpiCheckboxes" class="checkbox-list"></div>
+                </div>
+
+                <!-- Chart Type -->
+                <div class="control-group">
+                    <label class="control-label">Timeline Style</label>
+                    <div class="chart-type-selector">
+                        <button class="chart-type-btn active" data-type="area">AREA</button>
+                        <button class="chart-type-btn" data-type="line">LINE</button>
+                        <button class="chart-type-btn" data-type="bar">BAR</button>
+                    </div>
+                </div>
+
+                <!-- Missingness -->
+                <div class="control-group">
+                    <label class="control-label">Data Quality</label>
+                    <p class="control-hint">Optional breakdown by category.</p>
+                    <select id="categorySelect" class="control-select">
+                        <option value="">(None) Global Summary</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="closeFileBtn" class="close-btn">Close File</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-container">
+                <!-- KPI Cards Row -->
+                <section id="kpiSection" class="kpi-section"></section>
+
+                <!-- Time Series Chart -->
+                <section class="chart-section">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Temporal Trends</h2>
+                            <p class="section-subtitle">Aggregated monthly performance over selected period.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="timeSeriesChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Correlation & Data Quality Row -->
+                <section class="two-column-section">
+                    <!-- Correlation Heatmap -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Correlation Matrix</h2>
+                            <p class="card-subtitle">Pearson correlation coefficient (-1.0 to 1.0) heat map.</p>
+                        </div>
+                        <div class="heatmap-container">
+                            <div id="correlationHeatmap" class="heatmap-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Data Quality -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Data Quality</h2>
+                            <p class="card-subtitle">Missing values summary or category breakdown.</p>
+                        </div>
+                        <div id="missingnessContainer" class="missingness-container"></div>
+                    </div>
+                </section>
+
+                <!-- Descriptive Statistics -->
+                <section class="stats-section">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Descriptive Statistics</h2>
+                            <p class="section-subtitle">Detailed statistical distribution for selected columns.</p>
+                        </div>
+                    </div>
+                    <div id="statsTableContainer" class="stats-table-container"></div>
+                </section>
+
+                <div class="footer-spacer"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

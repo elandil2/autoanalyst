@@ -1,0 +1,30 @@
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:85: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:85: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:85: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:85: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+C:\Users\safix\Desktop\Auto_Analyst-main\pythonic\analytics.py:85: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  pd.to_datetime(sample, errors='raise')
+Testing guess_date_column logic...
+DEBUG: Testing column category_label for date...
+DEBUG: Column category_label failed date parsing: Unknown datetime string format, unable to parse: Trade & Construction Jobs, at position 0
+DEBUG: Testing column category_tag for date...
+DEBUG: Column category_tag failed date parsing: Unknown datetime string format, unable to parse: trade-construction-jobs, at position 0
+DEBUG: Testing column location_display for date...
+DEBUG: Column location_display failed date parsing: Unknown datetime string format, unable to parse: King's Lynn, Norfolk, at position 0
+DEBUG: Testing column location_area for date...
+DEBUG: Column location_area failed date parsing: Unknown datetime string format, unable to parse: UK > Eastern England > Norfolk > King's Lynn, at position 0
+DEBUG: Testing column contract_time for date...
+DEBUG: Column contract_time failed date parsing: Unknown datetime string format, unable to parse: full_time, at position 0
+DEBUG: Testing column created_dt for date...
+DEBUG: Column created_dt is a valid date column
+Detected date column: created_dt
+FAILURE: Identified 'created_dt' instead of 'created_date'
+
+Testing /api/upload endpoint...
+Upload successful
+API returned date column: None
+FAILURE: API returned 'None'
